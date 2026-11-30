@@ -1,21 +1,21 @@
 ---
-version: 1
+version: 2
 slug: "app-views-pages-home-html-erb"
 primary_target: "app/views/pages/home.html.erb"
-related_targets: ["app/views/chats/show.html.erb"]
+related_targets: ["app/views/chats/show.html.erb", "app/views/chats/index.html.erb", "app/views/plans/show.html.erb", "app/views/sessions/new.html.erb", "app/views/registrations/new.html.erb"]
 ---
 
-# Surface brief: StudyFit home + interview chat
+# Surface brief: StudyFit home + app
 
-Scope: landing page (`/`, Persuade) and interview chat (`/chats/:id`, Operate, inherits the world).
-Audience: university students before exams. Action: start the interview. Proof: the mechanism itself, shown with labelled example data (no testimonials or numbers exist).
-Constraints: keep concept, copy intent and features; premium and smooth but simple; one obvious action per screen; plain CSS, no Bootstrap.
+Scope: landing page (`/`, Experience/Persuade showcase) and the app screens (interview, My plans, plan, auth; Operate, inheriting the world).
+Audience: visitors to a portfolio piece (recruiters, peers) who should feel the craft, and, in the story, university students before exams. Action: start the interview. Proof: the mechanism itself, played out in particles with labelled example data (no testimonials or numbers exist).
+Constraints: keep concept, copy intent and every feature; one obvious action per screen; Rails + importmap, no build step; WCAG AA text, reduced-motion static fallback, no strobing.
 
 ## Direction contract
 
-THESIS: Your plan is filed from your own answers. The page is a library card catalogue: each answer is a typed index card, and each plan line cites the cards it came from. Refuses the split SaaS hero with a floating app mockup and three equal step cards.
-OWN-WORLD: Reading-room green drawer ground (#10261E family), cool ivory card stock with a red header rule and pale blue ruling, a brass label plate for the wordmark, a red primary action. Archivo for engraved-label headlines, Atkinson Hyperlegible for reading, Courier Prime only for typed card labels and entries.
-STORY: The visitor gets that StudyFit interviews you and builds a plan you can trace back to your own answers, trusts that it uses real methods, and starts the interview.
-FIRST VIEWPORT: Left: plate wordmark, a large headline, one line of lead, a red "Start my interview" button with "10 questions · about 5 minutes". Right, at about half the width: a drawer of fanned answer cards behind a plan card whose lines carry origin tickets; hovering a ticket lifts its source card.
-FORM: Card Catalogue, position 3 of 7 grounded; seed: seed:99e5a3ef26375bb2. Raises: origin tickets (moon-shadow bazaar), answer-to-plan traceability (jacquard), one question on stage in chat (otome), damped card motion (instrument panel).
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+THESIS: Your answers become your week. One live WebGL particle field carries the whole story: a swirling cloud of answers, ten clusters for ten questions, a ring that reads you back, then the particles fill the real blocks of a weekly timetable. Refuses the static SaaS hero, the bento grid and three equal step cards.
+OWN-WORLD: Deep violet space (#05040C to #1A1240), particles in violet #7B6CFF, cyan #38E8FF and magenta #FF4FD8 with white highlights. Bricolage Grotesque, huge and tight, for display; Geist for reading; Geist Mono only for times, counts and data labels. Pills for controls, a ring cursor, magnetic actions, word-by-word reveals.
+STORY: The visitor sees a living system, understands in three pinned steps that StudyFit interviews you, checks what it heard and turns it into a timetable, trusts that the methods are research-backed, and starts the interview.
+FIRST VIEWPORT: Full-bleed particle galaxy turning on the right, giant headline "Your answers become your week." bottom-left, one line of lead, a light pill "Start my interview" with "10 questions · about 5 minutes", a scroll cue.
+FORM: Immersive WebGL Scene (safer re-roll, grounded); seed: seed:101c780dfd3d4be7. Raises: particles target real DOM rectangles so the timetable the visitor reads is the shape the field becomes; the interview's ambient field brightens while the coach writes.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict and a rewritten DESIGN.md.

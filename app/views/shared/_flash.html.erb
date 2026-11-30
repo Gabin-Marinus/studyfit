@@ -1,0 +1,6 @@
+<% if flash[:alert].present? %>
+  <p class="sf-flash sf-flash--alert" role="alert"><%= flash[:alert] %></p>
+<% end %>
+<% if flash[:notice].present? %>
+  <p class="sf-flash" role="status"><%= flash[:notice] %></p>
+<% end %>

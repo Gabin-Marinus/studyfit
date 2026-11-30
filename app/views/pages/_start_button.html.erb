@@ -1,0 +1,5 @@
+<% if authenticated? %>
+  <%= button_to chats_path, class: "sf-btn", form_class: "sf-inline-form", data: { magnetic: true } do %><span>Start my interview</span><%= arrow %><% end %>
+<% else %>
+  <%= link_to new_registration_path, class: "sf-btn", data: { magnetic: true } do %><span>Start my interview</span><%= arrow %><% end %>
+<% end %>

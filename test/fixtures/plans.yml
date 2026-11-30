@@ -1,0 +1,12 @@
+planned_v1:
+  chat: planned
+  version: 1
+  data: <%= {
+    "subject" => "Organic chemistry final",
+    "overview" => "Short morning sessions with active recall.",
+    "session_length" => { "value" => "2 x 25 min", "why" => "You drift after 25 minutes." },
+    "best_times" => { "value" => "9 to 10am", "why" => "Mornings are when you are sharpest." },
+    "techniques" => [ { "name" => "Active recall", "how" => "Flashcards from slides.", "why" => "You mostly reread." } ],
+    "stop_doing" => [ { "habit" => "Rereading notes", "why" => "It is the least effective method you use." } ],
+    "week" => [ { "day" => "Monday", "sessions" => [ { "time" => "09:00", "minutes" => 50, "focus" => "Reactions", "method" => "Active recall" } ] } ]
+  }.to_json %>

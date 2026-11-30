@@ -1,0 +1,52 @@
+<% content_for :title, "My plans · StudyFit" %>
+<div class="sf-page">
+  <%= render "shared/appbar" %>
+  <main class="sf-shelf">
+    <div class="sf-shelf__head">
+      <h1 class="sf-section-title">My plans</h1>
+      <%= button_to chats_path, class: "sf-btn", form_class: "sf-inline-form" do %>
+        New interview
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <% end %>
+    </div>
+    <%= render "shared/flash" %>
+
+    <% if @chats.empty? %>
+      <div class="sf-card sf-emptycard">
+        <h2>Your first plan starts with ten questions.</h2>
+        <p>StudyFit asks how you actually study, one question at a time, then builds a weekly timetable from your answers. It takes about five minutes.</p>
+        <%= button_to "Start my interview", chats_path, class: "sf-btn", form_class: "sf-inline-form" %>
+      </div>
+    <% else %>
+      <ol class="sf-shelf__list">
+        <% @chats.each do |chat| %>
+          <% plan = chat.plans.last %>
+          <% answers = chat.messages.count { |m| m.user? } %>
+          <li class="sf-card sf-shelfcard">
+            <div class="sf-shelfcard__head">
+              <span class="sf-typed">Started <%= chat.created_at.strftime("%-d %b %Y") %></span>
+              <% if plan %>
+                <span class="sf-typed sf-shelfcard__status">Plan · version <%= plan.version %></span>
+              <% else %>
+                <span class="sf-typed sf-shelfcard__status is-muted"><%= answers.zero? ? "Not started" : "In progress" %></span>
+              <% end %>
+            </div>
+            <h2 class="sf-shelfcard__title"><%= plan ? plan.subject : (chat.messages.find(&:user?)&.content&.truncate(70) || "New interview") %></h2>
+            <p class="sf-shelfcard__meta">
+              <%= pluralize(answers, "answer") %>
+              <% if plan %> · <%= plan.check_ins.size %> sessions logged<% end %>
+            </p>
+            <div class="sf-shelfcard__actions">
+              <% if plan %>
+                <%= link_to "Open timetable", chat_plan_path(chat), class: "sf-btn sf-btn--small" %>
+                <%= link_to "Back to the chat", chat_path(chat), class: "sf-textlink" %>
+              <% else %>
+                <%= link_to (answers.zero? ? "Start" : "Continue interview"), chat_path(chat), class: "sf-btn sf-btn--small" %>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    <% end %>
+  </main>
+</div>

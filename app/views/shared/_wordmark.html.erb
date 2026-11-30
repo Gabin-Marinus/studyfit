@@ -1,0 +1,7 @@
+<%# The StudyFit mark: a small orbit with a particle, then the name. %>
+<% mark = capture do %><svg class="sf-mark__orbit" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5.2" transform="rotate(-24 12 12)" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle class="sf-mark__dot" cx="21" cy="8.4" r="1.6" fill="#38E8FF"/></svg><span>StudyFit</span><% end %>
+<% if local_assigns[:quiet] %>
+  <span class="sf-mark sf-mark--quiet"><%= mark %></span>
+<% else %>
+  <%= link_to root_path, class: "sf-mark", aria: { label: "StudyFit home" } do %><%= mark %><% end %>
+<% end %>
