@@ -1,0 +1,27 @@
+# Render Blueprint: one free web service + one free Postgres database.
+# In the Render dashboard choose New > Blueprint and pick this repository.
+databases:
+  - name: studyfit-db
+    plan: free
+    databaseName: studyfit
+    user: studyfit
+
+services:
+  - type: web
+    name: studyfit
+    runtime: ruby
+    plan: free
+    buildCommand: ./bin/render-build.sh
+    startCommand: bundle exec puma -C config/puma.rb
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: studyfit-db
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false # paste the contents of config/master.key
+      - key: GEMINI_API_KEY
+        sync: false # your key from Google AI Studio
+      - key: RAILS_MAX_THREADS
+        value: "5"

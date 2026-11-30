@@ -1,102 +1,93 @@
 /* ==========================================================================
    StudyFit — base: fonts, tokens, browser surfaces, shared pieces
-   World: the library card catalogue
+   World: deep violet space, a live particle field, huge tight type
    ========================================================================== */
 
 @font-face {
-  font-family: "Archivo";
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Onest";
   font-style: normal;
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-display: swap;
-  src: url("archivo-latin.woff2") format("woff2");
+  src: url("onest-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Archivo";
+  font-family: "Onest";
   font-style: normal;
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-display: swap;
-  src: url("archivo-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("onest-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-weight: 400;
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("atkinson-hyperlegible-400-latin.woff2") format("woff2");
+  src: url("martian-mono-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-weight: 400;
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("atkinson-hyperlegible-400-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-weight: 700;
-  font-display: swap;
-  src: url("atkinson-hyperlegible-700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-weight: 700;
-  font-display: swap;
-  src: url("atkinson-hyperlegible-700-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Courier Prime";
-  font-weight: 400;
-  font-display: swap;
-  src: url("courier-prime-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Courier Prime";
-  font-weight: 700;
-  font-display: swap;
-  src: url("courier-prime-700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("martian-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
-  /* Drawer (ground) */
-  --sf-drawer-deep: #0b1d16;
-  --sf-drawer: #10261e;
-  --sf-drawer-raised: #173329;
-  --sf-drawer-line: #2a4a3d;
-  --sf-on-drawer: #eef2ec;
-  --sf-on-drawer-soft: #a9bdb2;
+  /* Space */
+  --sf-void: #05040c;
+  --sf-deep: #0b0920;
+  --sf-indigo: #1a1240;
+  --sf-surface: rgba(20, 15, 48, 0.72);
+  --sf-surface-solid: #110d2c;
+  --sf-raised: #1c1646;
+  --sf-line: rgba(176, 166, 255, 0.16);
+  --sf-line-strong: rgba(176, 166, 255, 0.32);
 
-  /* Card stock */
-  --sf-card: #f7f6f1;
-  --sf-card-shade: #ebe9e1;
-  --sf-card-edge: #dcd9cd;
-  --sf-ink: #1a2621;
-  --sf-ink-soft: #4e5d56;
-  --sf-rule-red: #c23b30;
-  --sf-rule-blue: #c3d3e4;
+  /* Text */
+  --sf-text: #f3f1ff;
+  --sf-text-soft: #aea8d3;
+  --sf-text-faint: #8a84b3;
 
-  /* Brass + action */
-  --sf-brass: #c9a263;
-  --sf-brass-soft: #8f7446;
-  --sf-red: #c4332b;
-  --sf-red-deep: #a62821;
+  /* Light */
+  --sf-violet: #7b6cff;
+  --sf-violet-soft: #a79dff;
+  --sf-cyan: #38e8ff;
+  --sf-magenta: #ff4fd8;
+  --sf-danger: #ff7a9a;
+  --sf-good: #6ff0c2;
+  --sf-warm: #ffc178;
 
-  --sf-font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --sf-font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --sf-font-typed: "Courier Prime", "Courier New", Courier, monospace;
+  --sf-font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --sf-font-body: "Onest", "Segoe UI", system-ui, sans-serif;
+  --sf-font-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --sf-ease-damped: cubic-bezier(0.16, 1, 0.3, 1);
+  --sf-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --sf-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --sf-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --sf-radius-card: 6px;
-  --sf-shadow-card: 0 1px 1px rgba(5, 16, 12, 0.35), 0 14px 28px -14px rgba(3, 12, 8, 0.65);
+  --sf-radius: 16px;
+  --sf-radius-sm: 10px;
+  --sf-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.8);
   --sf-gutter: clamp(1rem, 4vw, 3.5rem);
 
   color-scheme: dark;
@@ -110,14 +101,15 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--sf-drawer-line) var(--sf-drawer-deep);
+  scrollbar-color: var(--sf-indigo) var(--sf-void);
+  background: var(--sf-void);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--sf-drawer);
-  color: var(--sf-on-drawer);
+  background: var(--sf-void);
+  color: var(--sf-text);
   font-family: var(--sf-font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -125,7 +117,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, p, ul, ol, figure {
+h1, h2, h3, p, ul, ol, figure, blockquote {
   margin: 0;
 }
 
@@ -135,25 +127,29 @@ ul, ol {
 }
 
 ::selection {
-  background: var(--sf-brass);
-  color: var(--sf-drawer-deep);
+  background: var(--sf-violet);
+  color: #fff;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.25em;
   text-decoration-thickness: 1px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--sf-brass);
+  outline: 2px solid var(--sf-cyan);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 [hidden] {
   display: none !important;
 }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--sf-void); }
+::-webkit-scrollbar-thumb { background: var(--sf-indigo); border-radius: 999px; border: 2px solid var(--sf-void); }
 
 .sf-visually-hidden {
   position: absolute !important;
@@ -164,92 +160,144 @@ a {
   white-space: nowrap;
 }
 
-/* Turbo's progress bar, in brass */
-.turbo-progress-bar {
-  height: 3px;
-  background: var(--sf-brass);
+.sf-inline-form {
+  display: inline;
 }
 
-/* Wordmark: a brass label plate, like the holder on a drawer front ------ */
+/* Turbo's progress bar, as a beam of light */
+.turbo-progress-bar {
+  height: 2px;
+  background: linear-gradient(90deg, var(--sf-violet), var(--sf-cyan), var(--sf-magenta));
+  box-shadow: 0 0 12px rgba(56, 232, 255, 0.7);
+}
 
-.sf-plate {
+/* The quiet field behind app screens ------------------------------------- */
+
+.sf-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.sf-ambient.is-on {
+  opacity: 0.85;
+}
+
+/* App screens sit above the field */
+.sf-page,
+.sf-chat {
+  position: relative;
+  z-index: 1;
+}
+
+/* Wordmark: an orbit with a particle --------------------------------------- */
+
+.sf-mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.85rem 0.45rem 0.6rem;
-  border: 1.5px solid var(--sf-brass);
-  border-radius: 3px;
-  color: var(--sf-on-drawer);
+  gap: 0.55rem;
+  color: var(--sf-text);
   font-family: var(--sf-font-display);
   font-weight: 700;
-  font-stretch: 115%;
-  font-size: 0.875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
   text-decoration: none;
   line-height: 1;
 }
 
-/* the two rivets on a label holder */
-.sf-plate::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--sf-brass);
-  box-shadow: 0 0 0 0 transparent;
+.sf-mark__orbit {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--sf-violet-soft);
+  overflow: visible;
 }
 
-a.sf-plate {
-  transition: background-color 180ms var(--sf-ease), color 180ms var(--sf-ease);
+.sf-mark__dot {
+  transform-origin: 12px 12px;
+  animation: sf-orbit 9s linear infinite;
+}
+
+@keyframes sf-orbit {
+  to { transform: rotate(360deg); }
 }
 
 @media (hover: hover) {
-  a.sf-plate:hover {
-    background: var(--sf-brass);
-    color: var(--sf-drawer-deep);
+  a.sf-mark .sf-mark__orbit {
+    transition: transform 400ms var(--sf-ease);
   }
-  a.sf-plate:hover::before {
-    background: var(--sf-drawer-deep);
+  a.sf-mark:hover .sf-mark__orbit {
+    transform: rotate(-24deg) scale(1.08);
   }
 }
 
-/* Primary action ---------------------------------------------------------- */
+.sf-mark--quiet {
+  color: var(--sf-text-soft);
+}
+
+/* Primary action: a light pill that glows from where you point ------------ */
 
 .sf-btn {
+  --mx: 50%;
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.7rem;
   padding: 1rem 1.6rem;
   border: 0;
-  border-radius: 6px;
-  background: var(--sf-red);
-  color: #fff;
+  border-radius: 999px;
+  background: var(--sf-text);
+  color: var(--sf-void);
   font-family: var(--sf-font-body);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.0625rem;
   line-height: 1.2;
+  letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 10px 22px -12px rgba(196, 51, 43, 0.9);
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2) inset, 0 14px 34px -14px rgba(123, 108, 255, 0.85);
   transition:
-    background-color 160ms ease,
     transform 160ms var(--sf-ease),
-    box-shadow 200ms var(--sf-ease);
+    translate 420ms var(--sf-ease),
+    box-shadow 300ms var(--sf-ease),
+    color 200ms ease;
+}
+
+/* a gradient wash rises from the bottom on hover */
+.sf-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, var(--sf-violet), var(--sf-magenta) 55%, var(--sf-cyan));
+  clip-path: inset(100% 0 0 0 round 999px);
+  transition: clip-path 420ms var(--sf-ease);
 }
 
 .sf-btn svg {
   width: 1.1em;
   height: 1.1em;
-  transition: transform 220ms var(--sf-ease);
+  flex: none;
+  transition: transform 300ms var(--sf-ease);
 }
 
 @media (hover: hover) {
   .sf-btn:hover {
-    background: var(--sf-red-deep);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 18px 44px -12px rgba(255, 79, 216, 0.7);
+  }
+  .sf-btn:hover::before {
+    clip-path: inset(0 0 0 0 round 999px);
   }
   .sf-btn:hover svg {
-    transform: translateX(3px);
+    transform: translateX(4px);
   }
 }
 
@@ -259,40 +307,141 @@ a.sf-plate {
 
 .sf-btn:disabled,
 .sf-btn[aria-disabled="true"] {
-  cursor: progress;
-  opacity: 0.6;
+  cursor: not-allowed;
+  opacity: 0.45;
   transform: none;
+  box-shadow: none;
 }
 
-/* Typed label used on every card ----------------------------------------- */
+.sf-btn:disabled::before {
+  display: none;
+}
+
+.sf-btn--small {
+  padding: 0.65rem 1.15rem;
+  font-size: 0.9375rem;
+}
+
+/* outlined pill for second actions */
+.sf-btn--ghost {
+  background: transparent;
+  color: var(--sf-text);
+  box-shadow: inset 0 0 0 1px var(--sf-line-strong);
+}
+
+@media (hover: hover) {
+  .sf-btn--ghost:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px transparent, 0 14px 34px -16px rgba(123, 108, 255, 0.9);
+  }
+}
+
+/* Small data label: times, counts, versions ------------------------------ */
 
 .sf-typed {
-  font-family: var(--sf-font-typed);
-  font-weight: 700;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  font-family: var(--sf-font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--sf-ink-soft);
+  color: var(--sf-text-faint);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Index-card stock: red header rule, pale blue ruling ------------------- */
+/* A panel floating in the field: tinted glass with a light edge ---------- */
 
 .sf-card {
-  --sf-head: 3.25rem;   /* height above the red rule */
-  --sf-line: 2rem;      /* ruling pitch */
   position: relative;
-  background-color: var(--sf-card);
-  background-image:
-    linear-gradient(var(--sf-rule-red), var(--sf-rule-red)),
-    repeating-linear-gradient(to bottom, transparent 0 calc(var(--sf-line) - 1px), var(--sf-rule-blue) calc(var(--sf-line) - 1px) var(--sf-line));
-  background-size: 100% 1.5px, 100% 100%;
-  background-position: 0 var(--sf-head), 0 calc(var(--sf-head) + 1.5px);
-  background-repeat: no-repeat, no-repeat;
-  background-origin: border-box;
-  color: var(--sf-ink);
-  border-radius: var(--sf-radius-card);
-  box-shadow: var(--sf-shadow-card);
+  background: linear-gradient(180deg, rgba(34, 27, 78, 0.78), rgba(15, 11, 38, 0.82));
+  color: var(--sf-text);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
+
+/* the edge: a hairline that is brighter at the top */
+.sf-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(190, 180, 255, 0.38), rgba(190, 180, 255, 0.06) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Thinking dots ----------------------------------------------------------- */
+
+.sf-thinking {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.sf-thinking i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--sf-cyan);
+  box-shadow: 0 0 10px rgba(56, 232, 255, 0.8);
+  animation: sf-dot 1.1s ease-in-out infinite;
+}
+.sf-thinking i:nth-child(2) { animation-delay: 150ms; background: var(--sf-violet-soft); }
+.sf-thinking i:nth-child(3) { animation-delay: 300ms; background: var(--sf-magenta); }
+
+@keyframes sf-dot {
+  0%, 100% { opacity: 0.3; translate: 0 0; }
+  40%      { opacity: 1;   translate: 0 -3px; }
+}
+
+/* Custom cursor (mouse only; added by the cursor controller) ------------- */
+
+.sf-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  pointer-events: none;
+}
+
+.sf-cursor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 241, 255, 0.55);
+  transition: transform 300ms var(--sf-ease), border-color 200ms ease, background-color 200ms ease, opacity 200ms ease, border-radius 200ms ease;
+}
+
+.sf-cursor.is-press::before {
+  transform: scale(1.7);
+  border-color: rgba(56, 232, 255, 0.8);
+  background: rgba(56, 232, 255, 0.08);
+}
+
+.sf-cursor.is-text::before {
+  transform: scale(0.35, 0.9);
+  border-radius: 4px;
+}
+
+.sf-cursor.is-down::before {
+  transform: scale(0.8);
+}
+
+.sf-cursor.is-press.is-down::before {
+  transform: scale(1.45);
+}
+
+.sf-cursor.is-gone::before {
+  opacity: 0;
+}
+
+/* Reduced motion: everything settles at once ----------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -300,6 +449,7 @@ a.sf-plate {
   *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
 }

@@ -7,9 +7,9 @@ const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)"
 // The interview: one question card on stage, answers filed into a drawer.
 // Sending works exactly as a plain form post; this only adds feedback.
 export default class extends Controller {
-  static targets = ["question", "body", "writing", "form", "input", "send", "sendLabel",
+  static targets = ["question", "live", "body", "writing", "form", "input", "send", "sendLabel",
                     "drawer", "files", "front", "count", "slots", "empty", "cardTemplate"]
-  static values = { filed: Number, goal: Number }
+  static values = { filed: Number }
 
   connect() {
     this.sending = false
@@ -21,12 +21,16 @@ export default class extends Controller {
     this.resize()
     this.filesTarget.scrollTop = this.filesTarget.scrollHeight
 
-    if (this.consumeFlag()) this.enterQuestion()
-    if (window.matchMedia("(hover: hover)").matches) this.inputTarget.focus({ preventScroll: true })
+    this.signal(this.inputTarget.readOnly)
+
+    if (window.matchMedia("(hover: hover)").matches && !this.inputTarget.readOnly) {
+      this.inputTarget.focus({ preventScroll: true })
+    }
   }
 
   disconnect() {
     this.desktop.removeEventListener("change", this.syncDrawer)
+    this.signal(false)
   }
 
   // Drawer ------------------------------------------------------------------
@@ -81,8 +85,9 @@ export default class extends Controller {
     // the question steps back while the reply is written
     this.bodyTarget.classList.add("is-pending")
     this.writingTarget.hidden = false
+    this.signal(true)
 
-    try { sessionStorage.setItem(FILED_FLAG, "1") } catch {}
+    try { sessionStorage.setItem(FILED_FLAG, String(Date.now())) } catch {}
 
     // let Turbo collect the form data before the field is cleared and locked
     setTimeout(() => {
@@ -99,7 +104,7 @@ export default class extends Controller {
   buildCard(text) {
     const fragment = this.cardTemplateTarget.content.cloneNode(true)
     const card = fragment.firstElementChild
-    card.querySelector("[data-slot=label]").textContent = `Card ${String(this.filedValue + 1).padStart(2, "0")}`
+    card.querySelector("[data-slot=label]").textContent = `Answer ${String(this.filedValue + 1).padStart(2, "0")}`
     card.querySelector("[data-slot=text]").textContent = text
     return card
   }
@@ -155,29 +160,37 @@ export default class extends Controller {
 
   // Next question -----------------------------------------------------------
 
+  // The reply streams in by replacing the live area. The first chunk after a
+  // send is the moment the new question arrives, so that one gets the entrance.
+  liveTargetConnected(element) {
+    const writing = element.querySelector("[data-chat-target=writing]")
+    this.signal(element.dataset.streaming === "true" || (writing && !writing.hidden))
+    if (element.dataset.streaming === "true" && this.consumeFlag()) this.enterQuestion(element)
+  }
+
+  // the background field stirs while the coach is writing
+  signal(busy) {
+    window.dispatchEvent(new CustomEvent("sf:energy", { detail: busy ? 1 : 0 }))
+  }
+
   consumeFlag() {
     try {
-      const flagged = sessionStorage.getItem(FILED_FLAG)
+      const sentAt = Number(sessionStorage.getItem(FILED_FLAG))
+      if (!sentAt) return false
       sessionStorage.removeItem(FILED_FLAG)
-      return flagged === "1"
+      return Date.now() - sentAt < 120000
     } catch {
       return false
     }
   }
 
-  enterQuestion() {
+  enterQuestion(element) {
     const frames = this.reduced
       ? [{ opacity: 0.4 }, { opacity: 1 }]
       : [
-          { transform: "translateY(18px) scale(0.985)", opacity: 0.3, filter: "blur(4px)" },
-          { transform: "translateY(0) scale(1)", opacity: 1, filter: "blur(0)" }
+          { transform: "translateY(10px)", opacity: 0.3, filter: "blur(4px)" },
+          { transform: "translateY(0)", opacity: 1, filter: "blur(0)" }
         ]
-    this.questionTarget.animate(frames, { duration: this.reduced ? 200 : 440, easing: EASE_OUT })
-
-    const newest = this.filesTarget.lastElementChild
-    if (newest && !this.reduced) {
-      newest.animate([{ outline: "2px solid rgba(201, 162, 99, 1)", outlineOffset: "2px" }, { outline: "2px solid rgba(201, 162, 99, 0)", outlineOffset: "2px" }],
-        { duration: 900, easing: "ease" })
-    }
+    element.animate(frames, { duration: this.reduced ? 200 : 440, easing: EASE_OUT })
   }
 }

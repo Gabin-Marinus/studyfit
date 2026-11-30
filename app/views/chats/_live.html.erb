@@ -1,0 +1,12 @@
+<%# The question area. Replaced chunk by chunk while a reply streams in. %>
+<% text = local_assigns[:text].to_s; streaming = local_assigns.fetch(:streaming, false); pending = local_assigns.fetch(:pending, false) %>
+<% size = text.length < 130 ? "is-short" : (text.length < 300 ? "is-medium" : "is-long") %>
+<div id="sf-qlive" class="sf-qlive" data-chat-target="live" data-streaming="<%= streaming && text.present? %>">
+  <div class="sf-qcard__body <%= size %><%= " is-pending" if pending %><%= " is-streaming" if streaming && text.present? %>" data-chat-target="body">
+    <%= simple_format(plain_coach_text(text), {}, wrapper_tag: "p") %>
+  </div>
+  <p class="sf-qcard__writing" data-chat-target="writing" <%= "hidden" unless pending || (streaming && text.blank?) %>>
+    <span class="sf-thinking" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>StudyFit is writing</span>
+  </p>
+</div>

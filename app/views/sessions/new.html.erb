@@ -1,0 +1,25 @@
+<% content_for :title, "Sign in · StudyFit" %>
+<div class="sf-page sf-page--auth">
+  <%= render "shared/appbar" %>
+  <main class="sf-auth">
+    <div class="sf-card sf-authcard">
+      <h1 class="sf-authcard__title">Welcome back</h1>
+      <%= render "shared/flash" %>
+      <%= form_with url: session_path, class: "sf-form" do |form| %>
+        <div class="sf-field">
+          <%= form.label :email_address, "Email" %>
+          <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", value: params[:email_address] %>
+        </div>
+        <div class="sf-field">
+          <%= form.label :password %>
+          <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72 %>
+        </div>
+        <button type="submit" class="sf-btn sf-form__submit">Sign in</button>
+      <% end %>
+      <p class="sf-authcard__alt">
+        New here? <%= link_to "Create an account", new_registration_path %>
+        <% if password_reset_available? %> · <%= link_to "Forgot password?", new_password_path %><% end %>
+      </p>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,9 @@
+<header class="sf-appbar">
+  <%= render "shared/wordmark" %>
+  <% if authenticated? %>
+    <nav class="sf-appbar__nav">
+      <%= link_to "My plans", chats_path, class: "sf-appbar__link", aria: { current: (current_page?(chats_path) ? "page" : nil) } %>
+      <%= button_to "Sign out", session_path, method: :delete, class: "sf-appbar__link sf-appbar__signout", form_class: "sf-inline-form" %>
+    </nav>
+  <% end %>
+</header>

@@ -1,0 +1,120 @@
+<%
+  messages = chat.messages.to_a
+  last = messages.last
+  done_questions = messages.select { |m| m.assistant? && m.done? }
+  in_progress = last&.assistant? && last.in_progress?
+  failed = last&.assistant? && last.failed?
+
+  # what the card shows: the streaming reply, or the latest finished question
+  live_text = in_progress && last.content.present? ? last.content : done_questions.last&.content
+  pending = in_progress && last.content.blank?
+
+  filed = []
+  question = nil
+  messages.each do |m|
+    if m.assistant?
+      question = m.content if m.done?
+    else
+      filed << { answer: m.content, question: question }
+    end
+  end
+  goal = 10
+  notice = local_assigns[:notice]
+%>
+
+<div id="sf-desk" class="sf-desk" data-controller="chat" data-chat-filed-value="<%= filed.size %>">
+  <section class="sf-stage" aria-label="Current question">
+    <%= render "chats/plan_banner", chat: chat %>
+
+    <article class="sf-card sf-qcard" data-chat-target="question">
+      <header class="sf-qcard__head">
+        <span class="sf-qcard__who">StudyFit coach</span>
+        <span class="sf-typed sf-qcard__next">Answer <%= format("%02d", filed.size + 1) %></span>
+      </header>
+
+      <%= render "chats/live", text: live_text, pending: pending, streaming: in_progress %>
+
+      <div id="sf-notice">
+        <% if failed %>
+          <div class="sf-alert" role="alert">
+            <p class="sf-alert__title">No reply this time</p>
+            <p>StudyFit couldn't answer just now. Your answer is saved.</p>
+            <%= button_to "Try again", retry_chat_messages_path(chat), class: "sf-alert__retry", form_class: "sf-inline-form" %>
+          </div>
+        <% elsif notice.present? %>
+          <div class="sf-alert" role="alert">
+            <p><%= notice %></p>
+          </div>
+        <% end %>
+      </div>
+
+      <%= form_with model: [ chat, Message.new ], class: "sf-qcard__answer", data: { chat_target: "form", action: "submit->chat#submit" } do |f| %>
+        <%= f.label :content, "Your answer", class: "sf-typed sf-qcard__label" %>
+        <%= f.text_area :content,
+              class: "sf-qcard__input",
+              rows: 1,
+              required: true,
+              maxlength: 4000,
+              placeholder: "Type your answer, or “skip”",
+              autocomplete: "off",
+              readonly: in_progress,
+              data: { chat_target: "input", action: "keydown->chat#keydown input->chat#resize" } %>
+        <div class="sf-qcard__foot">
+          <p class="sf-qcard__hint">Enter to send · Shift + Enter for a new line</p>
+          <button type="submit" class="sf-btn sf-qcard__send" data-chat-target="send" <%= "disabled" if in_progress %>>
+            <span data-chat-target="sendLabel"><%= in_progress ? "Wait" : "Send" %></span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      <% end %>
+    </article>
+
+    <% if messages.size > 1 %>
+      <details class="sf-transcript">
+        <summary>Read the whole conversation</summary>
+        <ol class="sf-transcript__list">
+          <% messages.each do |message| %>
+            <% next if message.content.blank? %>
+            <li class="sf-transcript__item sf-transcript__item--<%= message.user? ? "you" : "coach" %>">
+              <span class="sf-typed"><%= message.user? ? "You" : "StudyFit" %></span>
+              <%= simple_format(message.user? ? message.content : plain_coach_text(message.content), {}, wrapper_tag: "p") %>
+            </li>
+          <% end %>
+        </ol>
+      </details>
+    <% end %>
+  </section>
+
+  <aside class="sf-files" data-chat-target="drawer" aria-label="Your answers so far">
+    <ol id="sf-files-list" class="sf-files__list" data-chat-target="files">
+      <% if filed.empty? %>
+        <li class="sf-files__empty" data-chat-target="empty">Your answers collect here as you go, one star each.</li>
+      <% end %>
+      <% filed.each_with_index do |card, i| %>
+        <li class="sf-card sf-filecard" title="<%= card[:question].to_s.truncate(160) %>">
+          <span class="sf-typed">Answer <%= format("%02d", i + 1) %></span>
+          <p class="sf-filecard__entry"><%= card[:answer] %></p>
+        </li>
+      <% end %>
+    </ol>
+
+    <button type="button" class="sf-files__front" data-chat-target="front" data-action="chat#toggleDrawer"
+            aria-controls="sf-files-list" aria-expanded="false">
+      <span class="sf-files__slots" aria-hidden="true" data-chat-target="slots">
+        <% goal.times do |n| %><i class="<%= "is-filled" if n < filed.size %>"></i><% end %>
+      </span>
+      <span class="sf-files__holder">
+        <strong data-chat-target="count"><%= format("%02d", filed.size) %></strong><span class="sf-files__of"><%= filed.size > goal ? "" : " / #{goal}" %></span>
+        <span class="sf-files__caption">answers given</span>
+      </span>
+      <svg class="sf-files__chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </aside>
+
+  <template data-chat-target="cardTemplate">
+    <li class="sf-card sf-filecard">
+      <span class="sf-typed" data-slot="label"></span>
+      <p class="sf-filecard__entry" data-slot="text"></p>
+    </li>
+  </template>
+</div>

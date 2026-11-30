@@ -1,0 +1,18 @@
+<% case chat.plan_status %>
+<% when "building" %>
+  <div class="sf-banner" role="status">
+    <span class="sf-thinking" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p>Turning your plan into a timetable…</p>
+  </div>
+<% when "ready" %>
+  <%= link_to chat_plan_path(chat), class: "sf-banner sf-banner--ready" do %>
+    <span class="sf-banner__tab" aria-hidden="true"></span>
+    <p><strong>Your timetable is ready.</strong> See your week and log how sessions go.</p>
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <% end %>
+<% when "failed" %>
+  <div class="sf-banner sf-banner--failed" role="status">
+    <p>The timetable couldn't be built from that plan.</p>
+    <%= button_to "Try again", chat_plan_path(chat), class: "sf-banner__retry", form_class: "sf-inline-form" %>
+  </div>
+<% end %>

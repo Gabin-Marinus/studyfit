@@ -1,0 +1,164 @@
+<% content_for :title, "#{@plan&.subject || "Your plan"} · StudyFit" %>
+<% content_for :head do %><%= turbo_refreshes_with method: :morph, scroll: :preserve %><% end %>
+
+<div class="sf-page">
+  <%= render "shared/appbar" %>
+  <%= turbo_stream_from @chat, :plan %>
+
+  <main class="sf-planpage">
+    <%= render "shared/flash" %>
+
+    <% if @plan.nil? %>
+      <div class="sf-card sf-emptycard">
+        <% if @chat.plan_status == "building" %>
+          <h1>Turning your plan into a timetable…</h1>
+          <p>This takes a few seconds. The page updates by itself.</p>
+          <p class="sf-banner"><span class="sf-thinking" aria-hidden="true"><i></i><i></i><i></i></span> Working on it</p>
+        <% else %>
+          <h1>Finish the interview first</h1>
+          <p>Once StudyFit has given you your plan in the chat, it becomes a timetable here.</p>
+          <div class="sf-emptycard__actions">
+            <%= link_to "Back to the interview", chat_path(@chat), class: "sf-btn" %>
+            <% if @chat.messages.count(&:user?) >= 8 %>
+              <%= button_to "Build it from the chat now", chat_plan_path(@chat), class: "sf-textlink sf-textlink--button", form_class: "sf-inline-form" %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <header class="sf-planhead">
+        <div>
+          <h1 class="sf-planhead__title"><%= @plan.subject %></h1>
+          <p class="sf-typed sf-planhead__meta">Version <%= @plan.version %> · <%= @plan.created_at.strftime("%-d %b %Y") %></p>
+          <% if @plan.overview.present? %><p class="sf-planhead__lead"><%= @plan.overview %></p><% end %>
+        </div>
+        <%= link_to "Back to the chat", chat_path(@chat), class: "sf-textlink" %>
+      </header>
+
+      <% if @plan.changes_summary.present? %>
+        <div class="sf-card sf-changes">
+          <h2 class="sf-changes__title">What changed in version <%= @plan.version %></h2>
+          <p><%= @plan.changes_summary %></p>
+        </div>
+      <% end %>
+
+      <%# The week ----------------------------------------------------------- %>
+      <section class="sf-week" aria-labelledby="week-title">
+        <div class="sf-week__head">
+          <h2 id="week-title" class="sf-subtitle">This week</h2>
+          <p class="sf-week__total"><%= (@plan.total_minutes / 60.0).round(1).to_s.sub(/\.0\z/, "") %> hours planned</p>
+        </div>
+        <div class="sf-week__scroll">
+          <ol class="sf-week__grid">
+            <% @plan.week.each do |day, sessions| %>
+              <li class="sf-day">
+                <h3 class="sf-day__name"><span class="sf-day__short"><%= day.first(3) %></span><span class="sf-day__long"><%= day %></span></h3>
+                <% if sessions.empty? %>
+                  <p class="sf-day__rest">Rest</p>
+                <% else %>
+                  <ul class="sf-day__sessions">
+                    <% sessions.each do |s| %>
+                      <li class="sf-session">
+                        <span class="sf-typed"><%= s["time"] %> · <%= s["minutes"] %> min</span>
+                        <p class="sf-session__focus"><%= s["focus"] %></p>
+                        <p class="sf-session__method"><%= s["method"] %></p>
+                      </li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </li>
+            <% end %>
+          </ol>
+        </div>
+      </section>
+
+      <div class="sf-planbody">
+        <%# Why it fits ------------------------------------------------------ %>
+        <section class="sf-why" aria-labelledby="why-title">
+          <h2 id="why-title" class="sf-subtitle">Why it fits you</h2>
+          <dl class="sf-why__list">
+            <% if @plan.session_length["value"].present? %>
+              <div class="sf-why__item">
+                <dt>Session length</dt>
+                <dd><strong><%= @plan.session_length["value"] %></strong><span><%= @plan.session_length["why"] %></span></dd>
+              </div>
+            <% end %>
+            <% if @plan.best_times["value"].present? %>
+              <div class="sf-why__item">
+                <dt>Best times</dt>
+                <dd><strong><%= @plan.best_times["value"] %></strong><span><%= @plan.best_times["why"] %></span></dd>
+              </div>
+            <% end %>
+            <% @plan.techniques.each do |t| %>
+              <div class="sf-why__item">
+                <dt>Technique</dt>
+                <dd><strong><%= t["name"] %></strong><%= t["how"] %><span><%= t["why"] %></span></dd>
+              </div>
+            <% end %>
+            <% @plan.stop_doing.each do |t| %>
+              <div class="sf-why__item sf-why__item--stop">
+                <dt>Stop doing</dt>
+                <dd><strong><%= t["habit"] %></strong><span><%= t["why"] %></span></dd>
+              </div>
+            <% end %>
+          </dl>
+        </section>
+
+        <%# Check-ins -------------------------------------------------------- %>
+        <aside class="sf-checkins" aria-labelledby="checkin-title">
+          <div class="sf-card sf-checkcard">
+            <h2 id="checkin-title" class="sf-checkcard__title">How did your last session go?</h2>
+            <%= form_with model: @check_in, url: chat_plan_check_ins_path(@chat), class: "sf-form" do |f| %>
+              <fieldset class="sf-feelings">
+                <legend class="sf-visually-hidden">How it went</legend>
+                <% CheckIn::FEELINGS.each_with_index do |(value, label), i| %>
+                  <label class="sf-feeling">
+                    <%= f.radio_button :feeling, value, required: true, checked: false %>
+                    <span><%= label %></span>
+                  </label>
+                <% end %>
+              </fieldset>
+              <div class="sf-field sf-field--inline">
+                <%= f.label :minutes, "Minutes studied" %>
+                <%= f.number_field :minutes, min: 0, max: 600, step: 5, inputmode: "numeric" %>
+              </div>
+              <div class="sf-field">
+                <%= f.label :note, "Anything to add? (optional)" %>
+                <%= f.text_area :note, rows: 2, maxlength: 1000, placeholder: "e.g. lost focus after 15 minutes" %>
+              </div>
+              <button type="submit" class="sf-btn sf-form__submit">Log session</button>
+            <% end %>
+          </div>
+
+          <div class="sf-adapt">
+            <% count = @plan.check_ins.size %>
+            <% if @chat.adapting? %>
+              <p class="sf-banner" role="status"><span class="sf-thinking" aria-hidden="true"><i></i><i></i><i></i></span> Writing next week's plan from your log…</p>
+            <% else %>
+              <p class="sf-adapt__text">
+                <% if count.zero? %>
+                  Log a few sessions, then StudyFit can adjust next week to match how they went.
+                <% else %>
+                  <%= pluralize(count, "session") %> logged on this version.
+                <% end %>
+              </p>
+              <%= button_to "Update next week's plan", adapt_chat_plan_path(@chat), class: "sf-btn sf-btn--ghost", form_class: "sf-inline-form", disabled: count.zero? %>
+            <% end %>
+          </div>
+
+          <% if @plan.check_ins.any? %>
+            <ol class="sf-log">
+              <% @plan.check_ins.reverse_each do |c| %>
+                <li class="sf-log__item">
+                  <span class="sf-log__feeling sf-log__feeling--<%= c.feeling %>"><%= c.feeling_label %></span>
+                  <span class="sf-log__meta"><%= c.created_at.strftime("%a %-d %b") %><%= " · #{c.minutes} min" if c.minutes %></span>
+                  <% if c.note.present? %><p class="sf-log__note"><%= c.note %></p><% end %>
+                </li>
+              <% end %>
+            </ol>
+          <% end %>
+        </aside>
+      </div>
+    <% end %>
+  </main>
+</div>

@@ -4,7 +4,7 @@
     <title><%= content_for(:title) || "StudyFit — a study plan built from your own answers" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="description" content="StudyFit interviews you about how you actually study, then builds a study plan where every choice points back to your answers.">
-    <meta name="theme-color" content="#10261e">
+    <meta name="theme-color" content="#05040c">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="StudyFit">
     <meta name="mobile-web-app-capable" content="yes">
@@ -20,15 +20,19 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <link rel="preload" href="<%= asset_path("archivo-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="<%= asset_path("atkinson-hyperlegible-400-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("bricolage-grotesque-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="<%= asset_path("onest-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
+    <script>document.documentElement.classList.add("js")</script>
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body data-controller="cursor">
+    <% unless content_for?(:no_ambient) %>
+      <canvas class="sf-ambient" data-controller="ambient" aria-hidden="true"></canvas>
+    <% end %>
     <%= yield %>
   </body>
 </html>
